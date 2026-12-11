@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Soporte de tema oscuro por clase para next-themes */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f8faf8;
+  --foreground: #1e293b;
+}
+
+.dark {
+  --background: #0b1210;
+  --foreground: #e2e8f0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+@keyframes carrusel-desplazamiento {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.carrusel-pista {
+  display: flex;
+  width: max-content;
+  animation: carrusel-desplazamiento 28s linear infinite;
+}
+
+.carrusel-contenedor:hover .carrusel-pista,
+.carrusel-contenedor:focus-within .carrusel-pista {
+  animation-play-state: paused;
+}
+
+/* Ocultar barra de scroll manteniendo el desplazamiento */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

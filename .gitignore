@@ -1,0 +1,26 @@
+# Dependencias
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js y build
+/.next/
+/out/
+/build
+/coverage
+
+# Variables de entorno locales (no subir secretos)
+.env
+.env*.local
+!.env.example
+
+# Cliente autogenerado de Prisma 7
+/src/generated/prisma
+
+# Archivos comprimidos de referencia, guía privada y sistema
+*.zip
+GUIA_DEFENSA.md
+.DS_Store
+*.pem
+npm-debug.log*
+.vercel

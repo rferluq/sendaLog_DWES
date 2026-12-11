@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Dificultad {
+  FACIL
+  MODERADA
+  DIFICIL
+}
+
+model Zona {
+  id          Int      @id @default(autoincrement())
+  nombre      String
+  provincia   String?
+  descripcion String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  rutas       Ruta[]
+
+  @@map("zonas")
+}
+
+model Ruta {
+  id           Int            @id @default(autoincrement())
+  titulo       String
+  distanciaKm  Float
+  desnivelM    Int?
+  dificultad   Dificultad     @default(MODERADA)
+  fecha        DateTime?
+  descripcion  String?
+  fotoUrl      String?
+  fotoPublicId String?
+  zona         Zona?          @relation(fields: [zonaId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  zonaId       Int?
+  equipamiento Equipamiento[]
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  @@map("rutas")
+}
+
+model Equipamiento {
+  id          Int      @id @default(autoincrement())
+  nombre      String
+  categoria   String?
+  descripcion String?
+  rutas       Ruta[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("equipamiento")
+}
